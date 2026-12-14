@@ -89,6 +89,16 @@ pub fn tr(en: &'static str) -> &'static str {
     }
 }
 
+/// `tr` for a line with placeholders: each `{name}` in the translated line
+/// is replaced by its value (`{}` for the unnamed one).
+pub fn trf(en: &'static str, args: &[(&str, String)]) -> String {
+    let mut line = tr(en).to_string();
+    for (name, value) in args {
+        line = line.replace(&format!("{{{name}}}"), value);
+    }
+    line
+}
+
 /// True while the menu runs in English — the translation pass skips
 /// itself entirely.
 pub fn is_en() -> bool {
@@ -928,6 +938,45 @@ lang!(tr_tr,
     "A page of a Lua mod." => "Bir Lua modunun sayfası.",
     "Reload Lua mods" => "Lua modlarını yeniden yükle",
     "Stops the Lua mods and loads them again from the mods folder." => "Lua modlarını durdurur ve mods klasöründen yeniden yükler.",
+    "Press F4 or Insert; controller RB + A" => "F4 ya da Insert'e bas; kumandada RB + A",
+    "NOCLIP - move: WASD / left stick | up/down: Space/Ctrl or LT/RT" => "NOCLIP - hareket: WASD / sol çubuk | yukarı/aşağı: Boşluk/Ctrl ya da LT/RT",
+    "camera: right stick | speed: Shift x3 | A x10 | B x20 | X x5" => "kamera: sağ çubuk | hız: Shift x3 | A x10 | B x20 | X x5",
+    "rpm unavailable" => "devir bilgisi yok",
+    "GEAR" => "VİTES",
+    "MAX SPEED" => "AZAMİ HIZ",
+    "RPM LIMIT" => "DEVİR SINIRI",
+    "F4 / Insert - or RB + A - trainer" => "F4 / Insert - ya da RB + A - trainer",
+    "CPU load" => "İşlemci yükü",
+    "GPU 3D render" => "GPU 3B işleme",
+    "GPU VRAM" => "GPU VRAM",
+    "RAM used" => "Kullanılan RAM",
+    "Console" => "Konsol",
+    "Build" => "Sürüm",
+    "Window res" => "Pencere çözünürlüğü",
+    "Logs from Trainer" => "Trainer günlükleri",
+    "ON" => "AÇIK",
+    "OFF" => "KAPALI",
+    "Panel" => "Panel",
+    "Trainer" => "Trainer",
+    "CptnTrainer Details" => "CptnTrainer Ayrıntıları",
+    "{} preset applied." => "{} ön ayarı uygulandı.",
+    "Added to favourites: it leads its page and is in the main menu's Favourites." => "Favorilere eklendi: sayfasının başında yer alır ve ana menüdeki Favoriler'de görünür.",
+    "Removed from favourites." => "Favorilerden çıkarıldı.",
+    "Favourites cleared: every page is back in its own order." => "Favoriler temizlendi: tüm sayfalar kendi sırasına döndü.",
+    "Rename cancelled." => "Yeniden adlandırma iptal edildi.",
+    "Type the name for \"{label}\": Enter keeps it, Esc or B cancels, an empty name clears it." => "\"{label}\" için ad yaz: Enter kaydeder, Esc ya da B iptal eder, boş ad temizler.",
+    "RENAME: {text}_" => "YENİDEN ADLANDIR: {text}_",
+    "SEARCH: {}_" => "ARA: {}_",
+    "{} / {count} found" => "{} / {count} bulundu",
+    "Saved {}." => "Kaydedildi: {}.",
+    "Here: {}." => "Buradasın: {}.",
+    "No coordinates for {name}." => "{name} için koordinat yok.",
+    "No {which} spot {n}." => "{which} için {n}. nokta yok.",
+    "Reloading the Lua mods." => "Lua modları yeniden yükleniyor.",
+    "Not available in this run." => "Bu oturumda kullanılamıyor.",
+    "no slots here" => "burada slot yok",
+    "Saving {}" => "Kaydediliyor: {}",
+    "Opened {}" => "Açıldı: {}",
 );
 
 lang!(fr,

@@ -3316,7 +3316,7 @@ impl Backend for CptnTrainer {
                 let folder = knobs::screenshot_folder();
                 let path = folder.join(format!("CptnTrainer-{}.png", stamp()));
                 knobs::ask_screenshot(path.clone());
-                return Ok(Some(format!("Saving {}", path.display())));
+                return Ok(Some(crate::lang::trf("Saving {}", &[("", path.display().to_string())])));
             }
             ("settings.about", _) => {
                 return Ok(Some(format!(
@@ -3438,7 +3438,7 @@ impl Backend for CptnTrainer {
         #[cfg(not(windows))]
         {
             let _ = (id, name);
-            Err("no slots here".into())
+            Err(crate::lang::tr("no slots here").into())
         }
     }
 }
@@ -3450,7 +3450,7 @@ fn open_for_user(path: &std::path::Path) -> Result<Option<String>, String> {
         .arg(path)
         .spawn()
         .map_err(|e| format!("cannot open {}: {e}", path.display()))?;
-    Ok(Some(format!("Opened {}", path.display())))
+    Ok(Some(crate::lang::trf("Opened {}", &[("", path.display().to_string())])))
 }
 
 /// The local time as `YYYYMMDD-HHMMSS-mmm`, from the system clock (UTC: the

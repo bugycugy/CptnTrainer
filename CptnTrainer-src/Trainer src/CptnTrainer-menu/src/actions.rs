@@ -242,7 +242,7 @@ impl GameActions for Player {
             self.saved = Some(here);
             // The place survives the session in the settings file.
             saved_persist(here);
-            return Ok(Some(format!("Saved {}.", at(here))));
+            return Ok(Some(crate::lang::trf("Saved {}.", &[("", at(here).to_string())])));
         }
         if id == "teleport.load" {
             // This session's save first, then the settings file's.
@@ -254,7 +254,7 @@ impl GameActions for Player {
         }
         // teleport.city_<name>: the named place's coordinates.
         if let Some(name) = id.strip_prefix("teleport.city_") {
-            let to = (hook.place)(name).ok_or_else(|| format!("No coordinates for {name}."))?;
+            let to = (hook.place)(name).ok_or_else(|| crate::lang::trf("No coordinates for {name}.", &[("name", name.to_string())]))?;
             return (hook.teleport)(to, HOLD_MS * 2).map(Some);
         }
         // teleport.<list>.N: one bundled spot each.
@@ -270,7 +270,7 @@ impl GameActions for Player {
                     .parse()
                     .map_err(|_| format!("{id}: not a spot number."))?;
                 let spot =
-                    crate::spots::spot(which, n).ok_or_else(|| format!("No {which} spot {n}."))?;
+                    crate::spots::spot(which, n).ok_or_else(|| crate::lang::trf("No {which} spot {n}.", &[("which", which.to_string()), ("n", n.to_string())]))?;
                 let out = (hook.teleport)(spot.at, HOLD_MS * 2);
                 if which == "card" && out.is_ok() {
                     crate::dones::mark(which, n);
@@ -281,7 +281,7 @@ impl GameActions for Player {
         match id {
             "teleport.where" => {
                 let here = (hook.position)()?;
-                Ok(Some(format!("Here: {}.", at(here))))
+                Ok(Some(crate::lang::trf("Here: {}.", &[("", at(here).to_string())])))
             }
             "teleport.card" | "teleport.wand" => {
                 let (which, count) = if id == "teleport.card" {
@@ -294,7 +294,7 @@ impl GameActions for Player {
                 };
                 let n = (v.round() as usize).clamp(1, count);
                 let spot =
-                    crate::spots::spot(which, n).ok_or_else(|| format!("No {which} spot {n}."))?;
+                    crate::spots::spot(which, n).ok_or_else(|| crate::lang::trf("No {which} spot {n}.", &[("which", which.to_string()), ("n", n.to_string())]))?;
                 if id == "teleport.card" {
                     self.card = n as f64;
                 } else {

@@ -261,8 +261,7 @@ pub const FR: Tr = Tr {
     confirm_inject_title: "Cible non reconnue",
 };
 
-/// Türkçe — aynı kapsam, yerli yerinde. Düğme adları öteki dillerle
-/// aynı tutulur: INSTALL / UNINSTALL her dilde İngilizce kalır.
+/// Türkçe — aynı kapsam, yerli yerinde. Düğmeler de Türkçe: KUR / KALDIR.
 pub const TR_TR: Tr = Tr {
     tab_inject: "Enjeksiyon",
     tab_install: "Kurulum",
@@ -292,24 +291,24 @@ pub const TR_TR: Tr = Tr {
     ],
     install_do_title: "YAPMAN GEREKENLER",
     install_steps: [
-        "1.  Install'a bas ve runner'ın klasörünü seç — vodka.exe ya da larp.exe",
+        "1.  KUR'a bas ve runner'ın klasörünü seç — vodka.exe ya da larp.exe",
         "     dosyasını içeren klasörü — oyunun kendi klasörünü DEĞİL.",
         "2.  Oyunu her zamanki gibi başlat — trainer kendiliğinden gelir.",
-        "3.  Uninstall kopyalanan dosyayı siler — başka hiçbir şeye dokunulmaz.",
+        "3.  KALDIR kopyalanan dosyayı siler — başka hiçbir şeye dokunulmaz.",
     ],
     install_note: [
         "vodka ve LarpCity ailesi portlarında test edildi — ama portlar farklıdır:",
         "seninki yüklemezse klasik yolu kullan — Enjeksiyon her zaman çalışır.",
     ],
     install_status_title: "DURUM",
-    install_not_installed: "Kurulu değil — kurmak için Install'a bas.",
+    install_not_installed: "Kurulu değil — kurmak için KUR'a bas.",
     installed_status: "Kurulu — trainer her açılışta yüklenir.",
     missing_status: "Klasör hatırlanıyor ama dosyalar eksik:",
-    place_again: "Yeniden yerleştirmek için Install'a bas.",
+    place_again: "Yeniden yerleştirmek için KUR'a bas.",
     loaders_fmt: "Orada algılanan mods yükleyicileri: {c}",
     no_loaders: "Buradaki hiçbir runner mods desteğini bildirmiyor — yüklenmeyebilir.",
-    install_btn: "INSTALL",
-    uninstall_btn: "UNINSTALL",
+    install_btn: "KUR",
+    uninstall_btn: "KALDIR",
     installed_fmt: "Kuruldu — {c} açılışta yükleyecek",
     installed_warn:
         "Kuruldu — ama buradaki hiçbir runner mods desteğini bildirmiyor, yüklenmeyebilir",
